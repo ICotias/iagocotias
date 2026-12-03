@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vigia · Projeto · Iago Cotias</title>
+<meta name="description" content="Vigia: sistema que vigia os prazos processuais de um escritório de advocacia e escreve as minutas com IA, sempre com revisão de um advogado. React, TypeScript, Firebase e Claude." />
+<style>
+  :root{
+    --navy:#1F3A5F; --navy-d:#17304F; --ink:#0F172A; --ink-2:#334155; --muted:#64748B;
+    --bg:#F3F5F8; --surface:#FFFFFF; --line:#E2E6EE;
+    --shadow:0 10px 40px -12px rgba(15,23,42,.16);
+    --shadow-sm:0 4px 18px -8px rgba(15,23,42,.16);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  section{padding:64px 0}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+  h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:10px 0 14px}
+  .lead{font-size:16px;color:var(--ink-2);max-width:680px}
+  .lead + .lead{margin-top:12px}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(243,245,248,.9);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .back{font-weight:700;font-size:14px;color:var(--ink-2);text-decoration:none;display:flex;align-items:center;gap:6px}
+  .back:hover{color:var(--navy)}
+  .navcta{font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none}
+
+  .hero{padding:64px 0 24px}
+  .hero .tag{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:3px 4px 3px 0}
+  .hero h1{font-size:clamp(34px,6vw,58px);font-weight:850;letter-spacing:-.02em;line-height:1.05;margin:14px 0 16px}
+  .hero p.sub{font-size:18px;color:var(--ink-2);max-width:660px;margin-bottom:22px}
+  .hero-tags{margin-bottom:22px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none}
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-d)}
+  .btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+  .hint{font-size:13.5px;color:var(--muted);align-self:center}
+  .hero-shot{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--surface)}
+  .hero-shot img{width:100%;height:auto}
+
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .stack .tag{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-weight:700;font-size:12.5px;color:var(--ink-2)}
+
+  .shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm);background:var(--surface)}
+  .shot img{width:100%;height:auto}
+  .shot-cap{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:start}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+
+  .points{list-style:none;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.points{grid-template-columns:1fr}}
+  .points li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:14.8px;color:var(--ink-2)}
+  .points li strong{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
+
+  .feature{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:40px;box-shadow:var(--shadow-sm)}
+  @media(max-width:640px){.feature{padding:28px 22px}}
+
+  .divider{height:1px;background:var(--line);margin:0}
+
+  footer{background:#0B1020;color:#c7cce0;padding:44px 0;text-align:center;font-size:13.5px}
+  footer a{color:#fff;font-weight:700}
+  footer .fcta{display:flex;gap:14px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="back" href="../index.html">&larr; voltar pro portfólio</a>
+    <a class="navcta" href="https://advogadovirtuall.web.app" target="_blank" rel="noopener">testar a demonstração</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Projeto &middot; Sistema jurídico com IA</span>
+    <h1>Vigia</h1>
+    <p class="sub">Sistema feito sob medida para um escritório de advocacia trabalhista. Ele lê as intimações, calcula os prazos, confere as datas, avisa quem precisa saber e escreve a primeira versão das peças com IA. Quem decide e aprova é sempre um advogado.</p>
+    <div class="hero-tags">
+      <span class="tag">React 18</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">Vite</span>
+      <span class="tag">Firebase (Firestore, Auth, Storage)</span>
+      <span class="tag">Cloud Functions v2</span>
+      <span class="tag">Claude (Anthropic)</span>
+      <span class="tag">Vitest</span>
+      <span class="tag">Playwright</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://advogadovirtuall.web.app" target="_blank" rel="noopener">Testar a demonstração &rarr;</a>
+      <span class="hint">Entra sem senha, escolhendo um perfil. Processos, pessoas e documentos são inventados.</span>
+    </div>
+    <div class="hero-shot">
+      <img src="media/painel.jpg" alt="Painel do Vigia com os problemas em aberto e a navegação" loading="lazy">
+    </div>
+  </div>
+</header>
+
+<section id="visao-geral">
+  <div class="wrap">
+    <span class="eyebrow">Visão geral</span>
+    <h2>Um vigia de prazos que nunca fica calado</h2>
+    <p class="lead">Num escritório de advocacia, um prazo perdido é um processo perdido. As intimações chegam por vários canais, a contagem dos dias depende de feriado, suspensão e cidade, e a data cadastrada na agenda pode estar errada. O Vigia junta tudo num lugar só e segue uma regra simples: nada muda em silêncio. Se duas datas não batem, o prazo trava até um sócio decidir. Se uma rotina falha, vira aviso no painel.</p>
+    <div class="stack">
+      <span class="tag">duas datas por prazo: a interna e o limite legal</span>
+      <span class="tag">trava quando a data diverge da agenda</span>
+      <span class="tag">avisos que sobem de tom até o protocolo</span>
+      <span class="tag">minutas com três agentes de IA</span>
+      <span class="tag">auditoria de tudo, sem apagar</span>
+      <span class="tag">141 testes de aceite no navegador</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="painel">
+  <div class="wrap">
+    <span class="eyebrow">O painel</span>
+    <h2>O que olhar todo dia, em uma tela</h2>
+    <p class="lead">No topo ficam os problemas em aberto, separados em críticos e de atenção, cada um com o botão que leva até a solução. Embaixo, a tabela de prazos mostra a nossa data, quanto falta, o limite legal e a conferência de cada um, com filtro por advogado e por janela (hoje, semana, quinzena, travados).</p>
+    <div class="grid2">
+      <div class="shot"><img src="media/avisos-criticos.jpg" alt="Problemas em aberto com avisos críticos de prazo" loading="lazy"><div class="shot-cap">avisos críticos agrupados por processo, com o botão da solução</div></div>
+      <div class="shot"><img src="media/prazos.jpg" alt="Tabela de prazos com nossa data, limite legal e conferência" loading="lazy"><div class="shot-cap">prazos com as duas datas, a folga e a conferência</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="prazos">
+  <div class="wrap">
+    <div class="feature">
+      <span class="eyebrow">Cálculo de prazo</span>
+      <h2>A conta certa, e ninguém escolhe a data sozinho</h2>
+      <p class="lead">O motor de prazos é uma biblioteca pura, sem banco e sem rede, testada em tabela. Ele conta os dias pulando fim de semana, feriado e suspensão, e cada data do calendário forense carrega a norma do tribunal de onde veio. O feriado de uma cidade só vale para os processos daquela comarca.</p>
+      <ul class="points">
+        <li><strong>Duas datas</strong>A data interna, mais apertada, é a que o advogado trabalha. O limite legal fica como rede de proteção.</li>
+        <li><strong>Conferência com a agenda</strong>Quando a data do sistema e a da agenda do escritório divergem, o prazo trava e gera alerta.</li>
+        <li><strong>Destravar com justificativa</strong>Só um sócio (ou quem ele autorizar) diz qual data vale, e fica registrado quem decidiu e por quê.</li>
+        <li><strong>Avisos em degraus</strong>Faltam 5 dias, faltam 3, vence amanhã, venceu. O aviso de vencido só para com o protocolo confirmado.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="minutas">
+  <div class="wrap">
+    <span class="eyebrow">Minutas com IA</span>
+    <h2>A IA escreve a primeira versão, o advogado aprova</h2>
+    <p class="lead">Do prazo no painel, um clique monta a mesa da peça: processo, tipo, rito, data e documentos. Três agentes trabalham em sequência: um redator escreve no estilo da casa, um revisor critica como se fosse a parte contrária e um conferente checa cada citação de lei contra a lista do escritório. Citação fora da lista não some: fica marcada no corpo da peça até um advogado decidir.</p>
+    <p class="lead">A exportação em Word fica travada enquanto houver pendência, e só advogado aprova, depois de marcar que leu a peça inteira.</p>
+    <div class="grid2">
+      <div class="shot"><img src="media/fila-de-minutas.jpg" alt="Fila de revisão de minutas" loading="lazy"><div class="shot-cap">fila de revisão, com quem é o responsável e a situação</div></div>
+      <div class="shot"><img src="media/revisao-da-minuta.jpg" alt="Tela de revisão da minuta com pendências e progresso da geração" loading="lazy"><div class="shot-cap">revisão: pendências, progresso dos agentes e a peça</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <span class="eyebrow">O processo</span>
+    <h2>Cada processo com seus avisos, prazos e documentos</h2>
+    <p class="lead">A página do processo reúne os avisos em aberto daquele caso, os prazos, as minutas e os documentos. Cada documento é etiquetado pelo lado (autor, réu ou juízo) e lido no servidor na hora. É essa etiqueta que alimenta a simulação do adversário: um chat em que a IA faz o papel da parte contrária usando só as peças do outro lado, para achar o ponto fraco antes da audiência.</p>
+    <div class="grid2">
+      <div class="shot"><img src="media/processo.jpg" alt="Página do processo com avisos em aberto e resumo" loading="lazy"><div class="shot-cap">avisos em aberto e resumo do processo</div></div>
+      <div class="shot"><img src="media/documentos.jpg" alt="Documentos anexados ao processo, etiquetados por lado" loading="lazy"><div class="shot-cap">documentos etiquetados por lado e por tipo</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="auditoria">
+  <div class="wrap">
+    <span class="eyebrow">Confiança</span>
+    <h2>Quem fez o quê, e quem pode fazer</h2>
+    <p class="lead">Toda ação relevante passa pelo servidor e fica na auditoria, em português, com filtro por período, tipo e pessoa. Nada ali se apaga. São quatro perfis (sócio, advogado, estagiário e administrativo) com o menor privilégio possível, e a mesma tabela de permissões vale para a tela e para o servidor.</p>
+    <div class="grid2">
+      <div class="shot"><img src="media/auditoria.jpg" alt="Tela de auditoria com eventos por hora" loading="lazy"><div class="shot-cap">auditoria por dia e hora, só leitura</div></div>
+      <div class="shot"><img src="media/entrada.jpg" alt="Entrada da demonstração com escolha de perfil" loading="lazy"><div class="shot-cap">na demonstração, entra-se escolhendo o perfil</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="tecnico">
+  <div class="wrap">
+    <span class="eyebrow">Sob o capô</span>
+    <h2>Como foi construído</h2>
+    <p class="lead">Monorepo com yarn workspaces: a web em React 18, TypeScript e Vite; o servidor em Cloud Functions v2 na mesma região do banco; e um pacote de tipos compartilhado. O motor de prazos não importa Firebase, então é testado como função pura. Toda escrita relevante passa por uma função do servidor e registra na auditoria.</p>
+    <p class="lead">Toda função diz se rodou: erro previsto aparece em português na tela, erro imprevisto mostra uma frase legível e um código de 4 letras para o escritório ditar ao suporte. Cinco classes de falha (estado inválido aceito, ação sem resposta, registro que perde informação, termo técnico na tela e permissão diferente entre tela e servidor) têm guardas automáticas que reprovam o código antes de subir.</p>
+    <p class="lead">A demonstração roda num projeto separado, com marca própria e sem nada do escritório. Os dados são fictícios e são replantados toda madrugada, e ela não lê caixa de e-mail nem envia mensagens.</p>
+    <div class="stack">
+      <span class="tag">Vitest no motor e nas regras</span>
+      <span class="tag">141 testes de aceite em Playwright</span>
+      <span class="tag">Firebase Emulator Suite</span>
+      <span class="tag">deploy em teste antes da produção</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Projeto feito por <a href="../index.html">Iago Cotias</a></div>
+    <div class="fcta">
+      <a href="https://advogadovirtuall.web.app" target="_blank" rel="noopener">testar a demonstração</a>
+      <a href="https://wa.me/5575992288842" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://github.com/ICotias" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
