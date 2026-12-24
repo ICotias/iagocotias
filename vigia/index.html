@@ -84,13 +84,14 @@
   <div class="wrap">
     <span class="eyebrow">Projeto &middot; Sistema jurídico com IA</span>
     <h1 class="logo-titulo"><img src="../media/vigia-logo.svg" alt="Vigia" width="3752" height="1104"></h1>
-    <p class="sub">Sistema feito sob medida para um escritório de advocacia trabalhista. Ele lê as intimações, calcula os prazos, confere as datas, avisa quem precisa saber e escreve a primeira versão das peças com IA. Quem decide e aprova é sempre um advogado.</p>
+    <p class="sub">Sistema feito sob medida para um escritório de advocacia trabalhista, em uso no dia a dia do escritório desde outubro de 2026. Ele lê as intimações, calcula os prazos, confere com o Diário de Justiça, traz os documentos do processo e escreve a primeira versão das peças com IA. Quem decide e aprova é sempre um advogado.</p>
     <div class="hero-tags">
       <span class="tag">React 18</span>
       <span class="tag">TypeScript</span>
       <span class="tag">Vite</span>
       <span class="tag">Firebase (Firestore, Auth, Storage)</span>
       <span class="tag">Cloud Functions v2</span>
+      <span class="tag">Cloud KMS</span>
       <span class="tag">Claude (Anthropic)</span>
       <span class="tag">Vitest</span>
       <span class="tag">Playwright</span>
@@ -109,14 +110,14 @@
   <div class="wrap">
     <span class="eyebrow">Visão geral</span>
     <h2>Um vigia de prazos que nunca fica calado</h2>
-    <p class="lead">Num escritório de advocacia, um prazo perdido é um processo perdido. As intimações chegam por vários canais, a contagem dos dias depende de feriado, suspensão e cidade, e a data cadastrada na agenda pode estar errada. O Vigia junta tudo num lugar só e segue uma regra simples: nada muda em silêncio. Se duas datas não batem, o prazo trava até um sócio decidir. Se uma rotina falha, vira aviso no painel.</p>
+    <p class="lead">Num escritório de advocacia, um prazo perdido é um processo perdido. As intimações chegam por vários canais, a contagem dos dias depende de feriado, suspensão e cidade, e uma intimação pode simplesmente não chegar. O Vigia junta tudo num lugar só e segue uma regra simples: nada muda em silêncio. Se uma intimação saiu no Diário e não chegou pelo e-mail, ela aparece no painel. Se uma rotina falha, vira aviso.</p>
     <div class="stack">
       <span class="tag">duas datas por prazo: a interna e o limite legal</span>
-      <span class="tag">trava quando a data diverge da agenda</span>
+      <span class="tag">conferência diária com o Diário de Justiça</span>
       <span class="tag">avisos que sobem de tom até o protocolo</span>
       <span class="tag">minutas com três agentes de IA</span>
       <span class="tag">auditoria de tudo, sem apagar</span>
-      <span class="tag">141 testes de aceite no navegador</span>
+      <span class="tag">165 testes de aceite no navegador</span>
     </div>
   </div>
 </section>
@@ -127,10 +128,10 @@
   <div class="wrap">
     <span class="eyebrow">O painel</span>
     <h2>O que olhar todo dia, em uma tela</h2>
-    <p class="lead">No topo ficam os problemas em aberto, separados em críticos e de atenção, cada um com o botão que leva até a solução. Embaixo, a tabela de prazos mostra a nossa data, quanto falta, o limite legal e a conferência de cada um, com filtro por advogado e por janela (hoje, semana, quinzena, travados).</p>
+    <p class="lead">A tela só mostra o que o advogado precisa para agir. No topo ficam os problemas em aberto, separados em críticos e de atenção, cada um com o botão que leva até a solução. Embaixo, a tabela de prazos mostra a nossa data, quanto falta e o limite legal, com filtro por advogado e por janela (hoje, semana, quinzena). O que é saúde do sistema, como a última leitura da caixa e o gasto com IA, fica numa área própria da configuração, só para sócios.</p>
     <div class="grid2">
       <div class="shot"><img src="media/avisos-criticos.jpg" alt="Problemas em aberto com avisos críticos de prazo" loading="lazy"><div class="shot-cap">avisos críticos agrupados por processo, com o botão da solução</div></div>
-      <div class="shot"><img src="media/prazos.jpg" alt="Tabela de prazos com nossa data, limite legal e conferência" loading="lazy"><div class="shot-cap">prazos com as duas datas, a folga e a conferência</div></div>
+      <div class="shot"><img src="media/prazos.jpg" alt="Tabela de prazos com nossa data, limite legal e conferência" loading="lazy"><div class="shot-cap">prazos com as duas datas e quanto falta</div></div>
     </div>
   </div>
 </section>
@@ -140,12 +141,12 @@
     <div class="feature">
       <span class="eyebrow">Cálculo de prazo</span>
       <h2>A conta certa, e ninguém escolhe a data sozinho</h2>
-      <p class="lead">O motor de prazos é uma biblioteca pura, sem banco e sem rede, testada em tabela. Ele conta os dias pulando fim de semana, feriado e suspensão, e cada data do calendário forense carrega a norma do tribunal de onde veio. O feriado de uma cidade só vale para os processos daquela comarca.</p>
+      <p class="lead">O motor de prazos é uma biblioteca pura, sem banco e sem rede, testada em tabela. Ele conta os dias pulando fim de semana, feriado e suspensão, e cada data do calendário forense carrega a norma do tribunal de onde veio. O feriado de uma cidade só vale para os processos daquela comarca. Cadastrou um feriado, uma suspensão ou uma queda do PJe, o sistema recalcula os prazos abertos e avisa cada responsável com a data de antes e a de depois.</p>
       <ul class="points">
         <li><strong>Duas datas</strong>A data interna, mais apertada, é a que o advogado trabalha. O limite legal fica como rede de proteção.</li>
-        <li><strong>Conferência com a agenda</strong>Quando a data do sistema e a da agenda do escritório divergem, o prazo trava e gera alerta.</li>
-        <li><strong>Destravar com justificativa</strong>Só um sócio (ou quem ele autorizar) diz qual data vale, e fica registrado quem decidiu e por quê.</li>
-        <li><strong>Avisos em degraus</strong>Faltam 5 dias, faltam 3, vence amanhã, venceu. O aviso de vencido só para com o protocolo confirmado.</li>
+        <li><strong>Conferência com o Diário</strong>Todo dia o sistema pergunta ao Diário de Justiça Eletrônico Nacional o que saiu em nome dos sócios e mostra o que não chegou pelo e-mail, com o botão para registrar.</li>
+        <li><strong>A conta por extenso</strong>Cada prazo mostra como o limite legal foi contado, dia por dia, e a mesma conta entra na tempestividade da peça.</li>
+        <li><strong>Avisos em degraus</strong>Faltam 5 dias, faltam 3, vence amanhã. Passou a nossa data sem protocolo, os sócios são avisados até alguém confirmar. Só diz "venceu" quando o limite legal passou.</li>
       </ul>
     </div>
   </div>
@@ -156,7 +157,7 @@
     <span class="eyebrow">Minutas com IA</span>
     <h2>A IA escreve a primeira versão, o advogado aprova</h2>
     <p class="lead">Do prazo no painel, um clique monta a mesa da peça: processo, tipo, rito, data e documentos. Três agentes trabalham em sequência: um redator escreve no estilo da casa, um revisor critica como se fosse a parte contrária e um conferente checa cada citação de lei contra a lista do escritório. Citação fora da lista não some: fica marcada no corpo da peça até um advogado decidir.</p>
-    <p class="lead">A exportação em Word fica travada enquanto houver pendência, e só advogado aprova, depois de marcar que leu a peça inteira.</p>
+    <p class="lead">O advogado pode corrigir o texto direto na tela, ou baixar em Word, corrigir e trazer de volta como versão nova; cada versão anterior fica guardada. Um detector aponta marcas de texto de máquina e desvios do padrão do escritório antes de protocolar. A exportação em Word fica travada enquanto houver pendência, só advogado aprova, depois de marcar que leu a peça inteira, e a peça aprovada sai em Word no timbre ou em PDF.</p>
     <div class="grid2">
       <div class="shot"><img src="media/fila-de-minutas.jpg" alt="Fila de revisão de minutas" loading="lazy"><div class="shot-cap">fila de revisão, com quem é o responsável e a situação</div></div>
       <div class="shot"><img src="media/revisao-da-minuta.jpg" alt="Tela de revisão da minuta com pendências e progresso da geração" loading="lazy"><div class="shot-cap">revisão: pendências, progresso dos agentes e a peça</div></div>
@@ -168,7 +169,7 @@
   <div class="wrap">
     <span class="eyebrow">O processo</span>
     <h2>Cada processo com seus avisos, prazos e documentos</h2>
-    <p class="lead">A página do processo reúne os avisos em aberto daquele caso, os prazos, as minutas e os documentos. Cada documento é etiquetado pelo lado (autor, réu ou juízo) e lido no servidor na hora. É essa etiqueta que alimenta a simulação do adversário: um chat em que a IA faz o papel da parte contrária usando só as peças do outro lado, para achar o ponto fraco antes da audiência.</p>
+    <p class="lead">A página do processo reúne os avisos em aberto daquele caso, os prazos, as minutas e os documentos. Os documentos chegam sozinhos: o sistema busca os autos no PJe pelo Jus.br e a pasta do processo no Google Drive. Cada documento é etiquetado pelo lado (autor, réu ou juízo), e quando o nome não diz, o lado vem de quem assinou. O login do sócio no PJe fica cifrado no Cloud KMS: a senha e a semente do autenticador são cifradas no próprio navegador e nenhuma tela consegue lê-las. É essa etiqueta que alimenta a simulação do adversário: um chat em que a IA faz o papel da parte contrária usando só as peças do outro lado, para achar o ponto fraco antes da audiência.</p>
     <div class="grid2">
       <div class="shot"><img src="media/processo.jpg" alt="Página do processo com avisos em aberto e resumo" loading="lazy"><div class="shot-cap">avisos em aberto e resumo do processo</div></div>
       <div class="shot"><img src="media/documentos.jpg" alt="Documentos anexados ao processo, etiquetados por lado" loading="lazy"><div class="shot-cap">documentos etiquetados por lado e por tipo</div></div>
@@ -195,12 +196,13 @@
     <span class="eyebrow">Sob o capô</span>
     <h2>Como foi construído</h2>
     <p class="lead">Monorepo com yarn workspaces: a web em React 18, TypeScript e Vite; o servidor em Cloud Functions v2 na mesma região do banco; e um pacote de tipos compartilhado. O motor de prazos não importa Firebase, então é testado como função pura. Toda escrita relevante passa por uma função do servidor e registra na auditoria.</p>
-    <p class="lead">Toda função diz se rodou: erro previsto aparece em português na tela, erro imprevisto mostra uma frase legível e um código de 4 letras para o escritório ditar ao suporte. Cinco classes de falha (estado inválido aceito, ação sem resposta, registro que perde informação, termo técnico na tela e permissão diferente entre tela e servidor) têm guardas automáticas que reprovam o código antes de subir.</p>
+    <p class="lead">Toda função diz se rodou: erro previsto aparece em português na tela, erro imprevisto mostra uma frase legível e um código de 4 letras para o escritório ditar ao suporte. Cinco classes de falha (estado inválido aceito, ação sem resposta, registro que perde informação, termo técnico na tela e permissão diferente entre tela e servidor) têm guardas automáticas que reprovam o código antes de subir. Outra guarda reprova texto de tela com cara de IA. Rotina que depende de serviço de fora, como o Diário ou o Drive, tenta de novo quando ele falha e só avisa quando o problema é real.</p>
     <p class="lead">A demonstração roda num projeto separado, com marca própria e sem nada do escritório. Os dados são fictícios e são replantados toda madrugada, e ela não lê caixa de e-mail nem envia mensagens.</p>
     <div class="stack">
       <span class="tag">Vitest no motor e nas regras</span>
-      <span class="tag">141 testes de aceite em Playwright</span>
+      <span class="tag">165 testes de aceite em Playwright</span>
       <span class="tag">Firebase Emulator Suite</span>
+      <span class="tag">integração com PJe, Diário e Google Drive</span>
       <span class="tag">deploy em teste antes da produção</span>
     </div>
   </div>
